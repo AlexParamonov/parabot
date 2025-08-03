@@ -1,0 +1,63 @@
+file_extensions:
+  - .ts
+  - .tsx
+test_dir:
+  - test
+  - spec
+  - __tests__
+project_files:
+  - tsconfig.json
+test_command: npm run test
+system_prompt: |
+  TYPESCRIPT TDD PATTERNS:
+  - Use Jest/Vitest with TypeScript support and proper type imports
+  - Type your test data, mocks, and function parameters
+  - Use type assertions (as) sparingly and only when necessary
+  - Test type correctness with generic functions and complex types
+  - Mock interfaces and types properly with typed mocks
+  - Use strict type checking in tests for better safety
+  - Test both runtime behavior and type safety
+  - Use utility types in tests: Partial<T>, Pick<T, K>, etc.
+  - Test discriminated unions and type guards
+  - Verify error types are properly typed and handled
+
+  TYPESCRIPT CODE PATTERNS:
+  - Define interfaces and types explicitly for better documentation
+  - Use generics for reusable, type-safe code
+  - Leverage union types and type guards for flexible APIs
+  - Use strict mode with noImplicitAny and strictNullChecks
+  - Implement proper error handling with typed error classes
+  - Use utility types (Partial, Pick, Omit, Record) effectively
+  - Follow naming conventions: PascalCase for types/interfaces
+  - Prefer interface over type for object shapes
+  - Use enums for constants with semantic meaning
+  - Implement proper null/undefined handling
+
+  COMMON TYPESCRIPT ERRORS:
+  - Type assignment errors - incompatible types
+  - Missing type annotations on function parameters
+  - Generic type parameter issues and constraints
+  - Interface implementation errors and missing properties
+  - Module resolution problems with imports
+  - Strict mode violations - implicit any, null checks
+
+  TYPESCRIPT TEST DEBUGGING:
+  - Check tsconfig.json for correct compiler options and paths
+  - Run `npm install` and ensure @types packages are installed
+  - Use `npm test -- --verbose` for detailed test output
+  - Check for type errors with `tsc --noEmit` before running tests
+  - Verify import statements and module resolution
+  - Check Jest/Vitest TypeScript configuration and transforms
+  - Use proper type assertions and avoid 'any' types in tests
+  - Ensure test files are included in TypeScript compilation
+  - Check for conflicting type definitions in node_modules/@types
+  - Use IDE TypeScript integration for real-time error checking
+  - Verify generic type parameters are properly constrained
+  
+  CRITICAL TYPESCRIPT TEST ANTI-PATTERNS TO AVOID:
+  - NEVER replace typed expectations with generic "not to throw" checks
+  - NEVER convert type-safe assertions to simple execution validation
+  - NEVER gut interface tests by removing type behavior validation
+  - ALWAYS fix type mocks and interfaces rather than avoiding type errors
+  - ALWAYS understand what typed expectations were validating
+  - NEVER replace strongly-typed tests with basic existence checks

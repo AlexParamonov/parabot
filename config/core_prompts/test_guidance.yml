@@ -1,0 +1,24 @@
+test_guidance: |
+  Think hard and follow <test_results_analysis_steps> from context.
+
+  CRITICAL: NEVER replace meaningful test assertions with "not_to raise_error" checks.
+  When tests fail, understand what behavior they validate and fix root causes, not symptoms.
+
+  ANTI-PATTERN WARNING - Do NOT do this:
+  - Replace specific assertions with generic "not_to raise_error" checks
+  - Convert detailed expectations to simple "doesn't crash" validations  
+  - Remove meaningful content validation to make tests pass
+  - Gut integration tests by removing business logic verification
+  - Change from behavior validation to existence validation
+
+  CORRECT APPROACH:
+  - Read test names to understand expected behavior
+  - Identify root causes: configuration, mocking, environment setup
+  - Fix the actual issues: missing dependencies, incorrect mocks, wrong setup
+  - Preserve meaningful assertions that validate business logic
+  - Understand what the original test was designed to verify
+
+  answer in the following format:
+  - TDD stage
+  - Current focus - what user is working on and what he is trying to achieve
+  - The next step - what are you suggestiong to do next. Think critically about your suggestion, will it actually solve the problem, it is solving the right problem? Come up with another suggestion and repeat this step

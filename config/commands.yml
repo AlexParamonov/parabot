@@ -1,0 +1,28 @@
+# Custom commands - define your own shortcuts
+commands:
+  accept: accept the suggested change
+  addtest: I added new code. think hard to detect my recent change and write a test for it
+  commit: |
+    Commit code, if I did a few changes, think hard how to group them and commit every logical group independently. 
+    Split the changes in single file to multiple commits if needed. 
+    Always create a stash save with git stash store $(git stash create) -m "Stash commit message" Prefix it with PARABOT:
+    Use that stash to restore files if you mess up. After you commited all the changes, run git stash apply to apply your saved stash and check. If you done well, nothing will be changes by stash apply command
+
+    COMMIT MESSAGE FORMAT:
+    - Use conventional commits: type(scope): description
+    - Types: feat, fix, refactor, test, docs, style, chore
+    - Keep first line under 50 characters
+    - Add detailed body if needed, separated by blank line
+
+  debug: Help me debug the current issue by analyzing recent changes and suggesting fixes
+  dev: Let's implement a change. First think hard about the change I want to implement, and then write or update a test for it. After that, write the code to make the test pass. Then, think hard about the code you wrote and refactor it to be better. Do not change the functionality, just make it better. After you are done with the implementation, think hard about your solution and review it.
+  document: Add comprehensive documentation to the code I'm working on
+  extrapolate: I did a few changes, think hard and detect my recent change and apply it to the rest of the file
+  finish: I did a few changes, think hard and detect my recent changes. Finish my work, but do not commit it yet. I will review the changes and commit them later. Before my review, think about your solution and review it.
+  improve: Think hard about the code I wrote, and improve it, fill free to change the functionality if you think it will make it better. As this is a dangerous command, refuse to do it if there are uncommitted changes
+  lint: lint the code I wrote with available project tools, and fix the issues they find. Consider creating subagents to parallelize the work if it is in different files
+  optimize: Analyze the code and suggest performance optimizations
+  refactor: Think hard about the code I wrote, and refactor it to be better. Do not change the functionality, just make it better. After you are dome with the implementation, think hard about your solution and review it.
+  review: Think hard about my latest changes and critically review them as a senior engineer, team lead, qa expert and as a security expert. Provide suggestions for improvement based on all these perspectives. Use subagents to parallelize the work, give them a reference to .parabot.md and clear instructions on what to do.
+  testhelp: help with the test i was working on, think hard and continue what I was doing and implement the TODO in that test if any. Only do this change and dont start working on other issues yet
+  undo: undo

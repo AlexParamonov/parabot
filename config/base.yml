@@ -1,0 +1,12 @@
+# Core Parabot configuration settings
+# This file contains infrastructure settings that apply to all projects
+
+# Logging configuration
+log_level: info           # debug, info, warn, error
+log_file: stderr          # stderr or path to log file (e.g., .parabot/parabot.log)
+
+# Language detection
+language: auto            # auto or specific language (elixir, ruby, etc.)
+
+# Messaging adapter
+adapter: tmux

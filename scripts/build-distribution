@@ -1,0 +1,122 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+#
+# Parabot CLI Distribution Builder
+#
+# Creates a standalone executable for distribution to Linux/Mac systems
+#
+
+# Configuration
+readonly SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+readonly PROJECT_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+readonly BUILD_DIR="${BUILD_DIR:-$PROJECT_ROOT/build}"
+readonly EXECUTABLE_NAME="parabot"
+readonly SOURCE_EXECUTABLE="$PROJECT_ROOT/exe/parabot"
+
+# Logging functions
+log() { echo "🏗️  $1"; }
+step() { echo "📦 $1"; }
+success() { echo "✅ $1"; }
+error() { echo "❌ $1" >&2; }
+
+# Validation
+validate_prerequisites() {
+    if [[ ! -f "$SOURCE_EXECUTABLE" ]]; then
+        error "Source executable not found: $SOURCE_EXECUTABLE"
+        exit 1
+    fi
+    
+    if [[ ! -x "$SOURCE_EXECUTABLE" ]]; then
+        error "Source executable is not executable: $SOURCE_EXECUTABLE"
+        exit 1
+    fi
+}
+
+# Build process
+build_distribution() {
+    log "Building Parabot CLI Distribution"
+    echo "=================================="
+    
+    validate_prerequisites
+    
+    # Clean build directory
+    step "Cleaning build directory..."
+    rm -rf "$BUILD_DIR"
+    mkdir -p "$BUILD_DIR"
+    
+    # Copy the bundler-isolated executable
+    step "Creating standalone executable..."
+    cp "$SOURCE_EXECUTABLE" "$BUILD_DIR/$EXECUTABLE_NAME"
+    chmod +x "$BUILD_DIR/$EXECUTABLE_NAME"
+}
+
+# Test and report
+test_executable() {
+    local executable="$BUILD_DIR/$EXECUTABLE_NAME"
+    
+    step "Testing the executable..."
+    
+    # Test version command
+    if "$executable" --version >/dev/null 2>&1; then
+        success "Version command works"
+    else
+        error "Version command failed"
+        return 1
+    fi
+    
+    # Test help command (check output rather than exit code)
+    local help_output
+    help_output=$("$executable" --help 2>&1 || true)
+    if echo "$help_output" | grep -q "commands"; then
+        success "Help command works"
+    else
+        error "Help command failed"
+        return 1
+    fi
+}
+
+show_distribution_info() {
+    local file_size
+    file_size=$(du -h "$BUILD_DIR/$EXECUTABLE_NAME" | cut -f1)
+    
+    success "Build complete!"
+    echo ""
+    echo "📊 Distribution Info:"
+    echo "   Executable: $BUILD_DIR/$EXECUTABLE_NAME"
+    echo "   Size: $file_size"
+    echo "   Ruby Version Required: >= 3.0.0"
+    echo ""
+    echo "🚀 Installation Instructions:"
+    echo ""
+    echo "   Local installation:"
+    echo "   sudo cp $BUILD_DIR/$EXECUTABLE_NAME /usr/local/bin/"
+    echo ""
+    echo "   User installation (if ~/bin is in PATH):"
+    echo "   cp $BUILD_DIR/$EXECUTABLE_NAME ~/bin/"
+    echo ""
+    echo "   Direct usage:"
+    echo "   $BUILD_DIR/$EXECUTABLE_NAME --help"
+    echo ""
+}
+
+show_checklist() {
+    echo "🎉 Distribution ready for deployment!"
+    echo ""
+    echo "📋 Distribution checklist:"
+    echo "   □ Test on target Linux system"
+    echo "   □ Test on target macOS system"
+    echo "   □ Verify Ruby 3.0+ requirement"
+    echo "   □ Test all major commands"
+    echo "   □ Document installation process"
+}
+
+# Main execution
+main() {
+    build_distribution
+    test_executable || exit 1
+    show_distribution_info
+    show_checklist
+}
+
+main "$@"

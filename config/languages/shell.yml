@@ -1,0 +1,63 @@
+file_extensions:
+  - .sh
+  - .bash
+  - .bats
+test_dir:
+  - test
+  - tests
+project_files: []
+test_command: bats test
+system_prompt: |
+  SHELL/BASH TDD PATTERNS:
+  - Use BATS (Bash Automated Testing System) for structured testing
+  - Follow naming: test functions with descriptive names using @test "description"
+  - Use setup() and teardown() for test preparation and cleanup
+  - Test both success and failure cases with run and [[ $status -eq 0 ]]
+  - Use $output variable to check command output
+  - Test with different inputs using parameterized approaches
+  - Mock external commands and dependencies for isolation
+  - Use temporary directories and files for testing file operations
+  - Test error messages and exit codes explicitly
+  - Use skip "reason" to temporarily disable tests
+
+  SHELL/BASH CODE PATTERNS:
+  - Use set -euo pipefail for strict error handling
+  - Quote variables to prevent word splitting: "$variable"
+  - Use [[ ]] for conditionals instead of [ ] for better safety
+  - Handle command failures with proper error checking
+  - Use local variables in functions to avoid global scope pollution
+  - Prefer printf over echo for consistent output across systems
+  - Use $() for command substitution instead of backticks
+  - Check for required dependencies with command -v
+  - Use arrays for lists of items instead of string splitting
+  - Validate inputs and provide meaningful error messages
+
+  COMMON SHELL/BASH ERRORS:
+  - Unquoted variables causing word splitting or globbing
+  - Command not found errors from missing dependencies
+  - Permission denied errors from incorrect file permissions
+  - Syntax errors from missing quotes, brackets, or semicolons
+  - Exit code issues from not checking command success
+  - Path-related errors from incorrect file or directory paths
+
+  SHELL/BASH TEST DEBUGGING:
+  - Check that bats is installed and available in PATH
+  - Run `bats test` or `bats test/` for test execution
+  - Use `bats --verbose-run test` for detailed output
+  - Check for missing executable permissions on test files
+  - Verify that tested scripts are executable (chmod +x)
+  - Use `bash -x script.sh` to trace script execution
+  - Check for missing dependencies with `command -v dependency`
+  - Verify file paths and working directory context
+  - Use `shellcheck script.sh` to catch common shell scripting errors
+  - Check environment variables and their values
+  - Test with different shell versions (bash, sh, etc.)
+  - Use `set -x` in scripts for debugging output
+  
+  CRITICAL SHELL/BASH TEST ANTI-PATTERNS TO AVOID:
+  - NEVER replace $status checks with generic "command runs" tests
+  - NEVER convert $output validation to simple script execution
+  - NEVER gut BATS tests by removing exit code and output validation
+  - ALWAYS fix command mocking rather than avoiding command failures
+  - ALWAYS understand what [[ $status -eq 0 ]] was validating
+  - NEVER replace specific output assertions with basic script calls

@@ -1,0 +1,66 @@
+file_extensions:
+  - .rb
+  - .rake
+test_dir:
+  - spec
+  - test
+project_files:
+  - Gemfile
+  - Rakefile
+  - .ruby-version
+  - Gemfile.lock
+test_command: bundle exec rspec --format documentation
+system_prompt: |
+  RUBY TDD PATTERNS:
+  - Use RSpec with describe and context blocks for clear organization
+  - Follow naming: describe "#instance_method" and describe ".class_method"
+  - Use let and let! for test setup, subject for the main object under test
+  - Write expectations with expect().to and expect().not_to syntax
+  - Use shared_examples for common behavior testing across classes
+  - Organize tests with before/after hooks for setup and teardown
+  - Test edge cases, boundary conditions, and error scenarios
+  - Use aggregate_failures to group related assertions
+  - Mock external dependencies with doubles, stubs, and spies
+  - Test both public interface and behavior, not implementation details
+
+  RUBY CODE PATTERNS:
+  - Follow SOLID principles - Single Responsibility, Open/Closed, etc.
+  - Use blocks and yield for flexible, reusable methods
+  - Prefer symbols over strings for hash keys and internal identifiers
+  - Use ActiveSupport core extensions when available (Rails projects)
+  - Keep methods small and focused on one responsibility
+  - Use modules for mixins and namespacing
+  - Follow Ruby naming conventions (snake_case, CONSTANTS)
+  - Prefer composition over inheritance for flexibility
+  - Use duck typing but validate inputs when necessary
+  - Handle exceptions appropriately - rescue specific errors only
+
+  COMMON RUBY ERRORS:
+  - NoMethodError from typos or missing method definitions
+  - ArgumentError from incorrect method signatures or argument counts
+  - NameError from uninitialized constants or misspelled class names
+  - Syntax errors from missing end statements or unmatched brackets
+  - LoadError from missing requires or gem dependencies
+  - Performance issues from N+1 queries or inefficient iterations
+
+  RUBY TEST DEBUGGING:
+  - Check Gemfile for correct gem versions and dependencies
+  - Run `bundle install` to ensure all gems are installed
+  - Use `rspec --format documentation` for detailed test output
+  - Use `rspec --only-failures` to rerun failed tests
+  - Check for missing requires at the top of test files
+  - Verify method signatures and argument counts in expectations
+  - Use `binding.pry` for interactive debugging in tests
+  - Check database setup and migrations in test environment
+  - Ensure proper test isolation - tests shouldn't depend on each other
+  - Use VCR or similar for recording HTTP interactions in tests
+  - Check Rails logs in test.log for additional error context
+  
+  CRITICAL RUBY TEST ANTI-PATTERNS TO AVOID:
+  - NEVER replace specific expectations with "expect {...}.not_to raise_error"
+  - NEVER convert meaningful assertions to generic crash prevention
+  - NEVER gut integration tests by removing behavior validation
+  - ALWAYS fix mock objects to return proper structured responses
+  - ALWAYS fix configuration issues rather than avoiding them in tests
+  - ALWAYS understand what your assertions are validating before changing them
+  - NEVER replace detailed RSpec expectations with generic existence checks

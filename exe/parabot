@@ -1,0 +1,22 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Load parabot gem dependencies without interfering with project's Gemfile
+begin
+  # Try to require parabot directly (works when installed as gem)
+  require "parabot"
+rescue LoadError
+  # Development fallback - add lib to load path and require dependencies
+  $:.unshift File.expand_path("../lib", __dir__)
+
+  # Manually require our runtime dependencies without bundler/setup
+  require "dry/cli"
+  require "config"
+  require "semantic_logger"
+
+  # Now require parabot
+  require "parabot"
+end
+
+# Start the CLI
+Parabot.start(ARGV)

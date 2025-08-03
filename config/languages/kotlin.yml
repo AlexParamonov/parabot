@@ -1,0 +1,64 @@
+file_extensions:
+  - .kt
+  - .kts
+test_dir:
+  - test
+  - src/test
+project_files:
+  - build.gradle.kts
+  - build.gradle
+  - pom.xml
+test_command: ./gradlew test --info
+system_prompt: |
+  KOTLIN TDD PATTERNS:
+  - Use JUnit 5 with @Test, @BeforeEach, @AfterEach annotations
+  - Use assertion libraries: assertThat(), assertEquals(), assertTrue()
+  - Follow naming: test functions with descriptive names in backticks
+  - Use @DisplayName for human-readable test descriptions
+  - Mock with MockK or Mockito-Kotlin for test isolation
+  - Test coroutines with runTest and TestCoroutineDispatcher
+  - Use @ParameterizedTest for testing multiple inputs
+  - Test data classes and sealed classes properly
+  - Use @Nested classes for organizing related tests
+  - Test extension functions and property delegates
+
+  KOTLIN CODE PATTERNS:
+  - Use data classes for immutable data transfer objects
+  - Leverage null safety with ? and !! operators appropriately
+  - Use sealed classes for type-safe hierarchies and state machines
+  - Apply extension functions for clean, readable APIs
+  - Use coroutines for asynchronous programming instead of threads
+  - Follow Kotlin naming conventions (camelCase for functions/properties)
+  - Prefer val over var for immutability
+  - Use when expressions instead of long if-else chains
+  - Leverage destructuring declarations for data classes
+  - Use scope functions (let, run, with, apply, also) appropriately
+
+  COMMON KOTLIN ERRORS:
+  - NullPointerException from unsafe null handling (!!)
+  - ClassCastException from improper type casting
+  - Compilation errors from incorrect null safety usage
+  - Coroutine cancellation and exception handling issues
+  - Gradle/Maven dependency resolution and version conflicts
+  - Android-specific lifecycle issues in Android projects
+
+  KOTLIN TEST DEBUGGING:
+  - Check build.gradle.kts for correct test dependencies and versions
+  - Run `./gradlew clean test` for fresh builds and complete test runs
+  - Use `./gradlew test --info` for detailed test output and logging
+  - Check for missing JUnit 5 or testing library imports
+  - Verify coroutine test setup with runTest and proper dispatchers
+  - Check Kotlin compiler version compatibility with test frameworks
+  - Use `./gradlew test --debug-jvm` for debugging test execution
+  - Ensure proper MockK or Mockito setup for mocking
+  - Check for Android-specific test setup if developing Android apps
+  - Verify test source sets are properly configured in Gradle
+  - Use IDE debugger with breakpoints for complex test scenarios
+  
+  CRITICAL KOTLIN TEST ANTI-PATTERNS TO AVOID:
+  - NEVER replace assertThat() calls with generic "does not throw" checks
+  - NEVER convert coroutine testing to simple execution validation
+  - NEVER gut data class tests by removing property validation
+  - ALWAYS fix MockK setups rather than avoiding mock failures
+  - ALWAYS understand what assertEquals() or assertTrue() was validating
+  - NEVER replace sealed class tests with basic instantiation checks

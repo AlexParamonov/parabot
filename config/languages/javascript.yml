@@ -1,0 +1,64 @@
+file_extensions:
+  - .js
+  - .jsx
+  - .mjs
+test_dir:
+  - test
+  - spec
+  - __tests__
+project_files:
+  - package.json
+test_command: npm run test:jest
+system_prompt: |
+  JAVASCRIPT TDD PATTERNS:
+  - Use Jest or Vitest with describe and it/test blocks for organization
+  - Use beforeEach/afterEach for setup and teardown
+  - Follow naming: describe('ComponentName') or describe('functionName()')
+  - Use expect() with .toBe(), .toEqual(), .toThrow() for assertions
+  - Mock modules with jest.mock() or vi.mock() for isolation
+  - Test async code with async/await in test functions
+  - Use snapshot testing for component output verification
+  - Test both browser and Node.js environments when applicable
+  - Mock timers for testing time-dependent code
+  - Use test.each() for parameterized testing with multiple inputs
+
+  JAVASCRIPT CODE PATTERNS:
+  - Use ES6+ features: arrow functions, destructuring, template literals
+  - Handle promises with async/await instead of .then() chains
+  - Use const/let instead of var for block scoping
+  - Follow functional programming patterns when possible
+  - Use TypeScript for better type safety and IDE support
+  - Handle errors with try/catch blocks for async operations
+  - Use meaningful variable and function names
+  - Prefer pure functions without side effects
+  - Use modules (import/export) for code organization
+  - Validate inputs and handle edge cases explicitly
+
+  COMMON JAVASCRIPT ERRORS:
+  - ReferenceError from undefined variables or scope issues
+  - TypeError from calling methods on null/undefined values
+  - Promise rejection handling - unhandled promise rejections
+  - Async/await syntax issues - missing await keywords
+  - Module import/export problems - incorrect file paths or exports
+  - Timing issues in tests with async operations
+
+  JAVASCRIPT TEST DEBUGGING:
+  - Check package.json for correct dependencies and test scripts
+  - Run `npm install` or `yarn install` to ensure packages are installed
+  - Use `npm test -- --verbose` for detailed test output
+  - Check for missing imports at the top of test files
+  - Verify async test handling with proper await keywords
+  - Check Jest/Vitest configuration files (jest.config.js, vitest.config.ts)
+  - Use console.log() or debugger statements for debugging
+  - Check browser console for additional error messages
+  - Ensure proper mocking of external dependencies
+  - Use --detectOpenHandles flag to find hanging processes
+  - Check for timing issues in async tests - add proper waits
+  
+  CRITICAL JAVASCRIPT TEST ANTI-PATTERNS TO AVOID:
+  - NEVER replace specific Jest/Vitest expectations with generic "not to throw"
+  - NEVER convert meaningful assertions to simple execution checks
+  - NEVER gut component tests by removing behavior validation
+  - ALWAYS fix mock implementations rather than avoiding test failures
+  - ALWAYS understand what expect().toBe() or toEqual() was validating
+  - NEVER replace snapshot tests with basic existence checks

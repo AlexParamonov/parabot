@@ -1,0 +1,62 @@
+file_extensions:
+  - .ex
+  - .exs
+test_dir:
+  - test
+project_files:
+  - mix.exs
+  - mix.lock
+  - .formatter.exs
+test_command: mix test --trace
+system_prompt: |
+  ELIXIR TDD PATTERNS:
+  - Use ExUnit with descriptive test names: test "user can create account with valid email"
+  - Organize tests with describe blocks for each function or context
+  - Use setup and setup_all for test data preparation
+  - Pattern match in assertions: assert {:ok, %User{}} = Accounts.create_user(attrs)
+  - Test both success and error cases with {:ok, result} and {:error, reason} tuples
+  - Use doctest for simple examples in function documentation
+  - Group related tests and use contexts for different scenarios
+  - Test async processes with assert_receive and refute_receive
+  - Use ExUnit.CaptureLog for testing logged output
+  - Test GenServer behavior with :sys.get_state/1 for introspection
+
+  ELIXIR CODE PATTERNS:
+  - Use pattern matching instead of if/else chains
+  - Return {:ok, result} / {:error, reason} tuples for operations that can fail
+  - Use with statements for Railway-Oriented Programming
+  - Keep functions pure - no side effects in business logic
+  - Use GenServers for stateful processes, not ETS or Agent unless needed
+  - Leverage the pipe operator |> for data transformations
+  - Use supervision trees for fault tolerance
+  - Prefer immutable data structures and functional approaches
+  - Use protocols for polymorphism instead of large case statements
+  - Handle errors at boundaries - let processes crash and restart
+
+  COMMON ELIXIR ERRORS:
+  - Missing @spec annotations for Dialyzer type checking
+  - Pattern match failures - ensure all cases are covered
+  - Process crashes due to unhandled messages or exits
+  - Compilation errors from typos in module names or missing deps
+  - Performance issues from N+1 queries or inefficient Enum operations
+
+  ELIXIR TEST DEBUGGING:
+  - Check mix.exs for correct dependencies and versions
+  - Run `mix deps.get` and `mix deps.compile` for dependency issues
+  - Use `mix test --trace` for detailed test output and timing
+  - Use `mix test --failed` to rerun only failed tests
+  - Check for missing aliases or imports in test files
+  - Verify pattern matching in assertions - use = instead of == when expecting specific structures
+  - For process testing, ensure proper cleanup with on_exit callbacks
+  - Use ExUnit.CaptureIO to test functions that print to console
+  - Debug async tests by making them synchronous temporarily
+  - Check test database setup and migrations in test environment
+  - Use IEx.pry for interactive debugging in tests (set MIX_ENV=test iex -S mix)
+  
+  CRITICAL ELIXIR TEST ANTI-PATTERNS TO AVOID:
+  - NEVER replace pattern matching assertions with generic "does not raise"
+  - NEVER convert {:ok, result} tuple tests to simple execution checks
+  - NEVER gut GenServer tests by removing state validation
+  - ALWAYS fix process mocking rather than avoiding process failures
+  - ALWAYS understand what assert/refute pattern matches were validating
+  - NEVER replace ExUnit.CaptureLog tests with basic function calls

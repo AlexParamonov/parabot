@@ -1,0 +1,70 @@
+# Ruby-specific .gitignore
+
+# RubyGems packaging files
+*.gem
+*.rbc
+/.config
+/coverage/
+/InstalledFiles
+/pkg/
+/spec/reports/
+/spec/examples.txt
+/test/tmp/
+/test/version_tmp/
+/tmp/
+
+# Documentation
+/doc/
+/rdoc/
+
+# Environment normalization
+/.bundle/
+/vendor/bundle
+/lib/bundler/man/
+
+# Unless supporting rvm/.rvmrc, the following files are ignored
+/.rvmrc
+/.ruby-version
+/.ruby-gemset
+
+# Ignore Byebug command history file
+.byebug_history
+
+# Ignore SimpleCov coverage files
+coverage.data
+coverage/
+
+# Ignore RSpec artifacts
+.rspec_status
+
+# Ignore Rails artifacts (if ever added)
+/log/*
+!/log/.keep
+/tmp/*
+!/tmp/.keep
+
+# Ignore IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Local configuration
+.parabot.yml
+.parabot.md
+parabot.config.yml
+.parabot/
+.rspec
+tags
+
+# Build artifacts
+build/
